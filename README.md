@@ -1,7 +1,9 @@
-# High-pressure Spring Loaded Check Valve Work
+# High-pressure check valves
 
-Steady 3-D CFD, flow experiments and a 0-D dynamic model of the spring-loaded ball check valves of a
-high-pressure reciprocating nitrogen booster, the Logos Kimya YB690. Matching fixed-ball CFD to
+*Flow experiments, 3-D CFD and a 0-D dynamic model of high-pressure spring-loaded ball check valves.*
+
+The valves studied are those of a high-pressure reciprocating nitrogen booster, the Logos Kimya YB690.
+Matching fixed-ball CFD to
 measured pressure drops recovers how far the ball opens and how much effective flow area the valve
 passes, which the compressor models need and which cannot be measured on the sealed valve. This is
 part of my MSc thesis at the Middle East Technical University (2026).
@@ -18,7 +20,7 @@ spring. How far the ball lifts, and how much flow area that exposes, set the pre
 discharge, the undershoot at suction and the mass delivered per cycle. A flow test gives only the
 product C_d*A, and the ball sits inside a sealed steel body, so its lift has to be inferred.
 
-## Part of the compressor project
+## How it fits
 
 This page is one piece of the [Reciprocating compressor CFD](https://github.com/astralisxx/reciprocating-compressor-cfd) work:
 
@@ -47,6 +49,9 @@ This page is one piece of the [Reciprocating compressor CFD](https://github.com/
 - **Quasi-steady validity check** from the unsteady Bernoulli equation, evaluated on the 3-D
   compressor CFD and weighted by delivered mass.
 
+<details>
+<summary>Model equations</summary>
+
 ```
 Ball:      m_v*x'' = C_D(Re)*A_f*dP - c_v*x' - k_v*x,      0 <= x <= x_max
 Orifice:   mdot = C_d*A_v(x)*sqrt(rho_up*P_up)*Psi(r, gamma) / sqrt(1 - C_d^2*r^(2/gamma)*(A_v(x)/A_port)^2)
@@ -55,6 +60,8 @@ Validity:  eps = L_eff/(u*tau_p) < 0.1
 
 C_D is the sphere drag coefficient, Psi the isentropic flow function of r = P_dn/P_up, L_eff the
 inertance length and tau_p the time scale of the pressure change.
+
+</details>
 
 ## Results
 
@@ -87,9 +94,14 @@ inertance length and tau_p the time scale of the pressure change.
   <br><em>Measured C_d*A against pressure drop at four outlet pressures, 0 to 3 barg.</em>
 </p>
 
-**C_d*A does not depend on backpressure.** Once the compressible orifice law has absorbed the
-downstream density, the effective area should depend only on the lift. The four sets collapse onto
-one C_d*A(dP) curve, within 3 % above 400 mbar: the physical check on the method.
+**C_d*A does not depend on backpressure.** The four sets collapse onto one C_d*A(dP) curve, within
+3 % above 400 mbar: the physical check on the method.
+
+## Conclusions
+
+- In the air tests the inferred ball position climbs steadily with flow yet never passes half its travel, well short of full lift.
+- Pressure drop and effective flow area depend strongly on how far the ball lifts, so the lift has to be inferred from flow tests rather than assumed.
+- C_d*A measured at four outlet pressures collapses onto one curve of pressure drop, so the effective area depends on ball lift alone and one characterisation covers every tested backpressure.
 
 ## Limits
 
@@ -107,6 +119,14 @@ one C_d*A(dP) curve, within 3 % above 400 mbar: the physical check on the method
 
 ## Related work
 
+Part of my MSc thesis (METU, 2026; Chapter 6) and of a journal manuscript in preparation. Sibling pages:
+[Reciprocating compressor CFD](https://github.com/astralisxx/reciprocating-compressor-cfd) ·
+[Compressor heat transfer](https://github.com/astralisxx/compressor-heat-transfer) ·
+[LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster).
+
+<details>
+<summary>Publications</summary>
+
 - A. B. Şimşek, B. Erdoğan, N. B. Üner, "Computational Design of a High-Pressure Compressor and Its
   Experimental Validation", ICCHMT 2025, Lecture Notes in Mechanical Engineering, Springer, pp.
   390-399, 2026. https://doi.org/10.1007/978-3-032-16138-3_36
@@ -117,11 +137,10 @@ one C_d*A(dP) curve, within 3 % above 400 mbar: the physical check on the method
 - MSc thesis: "Experimental and Numerical Design of a High-Pressure Reciprocating Compressor", METU,
   2026. Chapter 6 covers the valve characterisation.
 - A journal manuscript on the compressor models and their validation is in preparation.
-- A valve model of this form drives the valves of the 3-D cylinder CFD in [Reciprocating compressor
-  CFD](https://github.com/astralisxx/reciprocating-compressor-cfd) and all four valves of the
-  [LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster) desktop simulator.
 
-## Files
+</details>
+
+## Source and copyright
 
 This repository holds only this page and its figures. The CFD cases, meshes, user-defined functions,
 MATLAB models and measured data are private.
