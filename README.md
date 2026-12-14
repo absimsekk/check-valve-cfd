@@ -22,15 +22,15 @@ product C_d*A, and the ball sits inside a sealed steel body, so its lift has to 
 
 ## How it fits
 
-This page is one piece of the [Reciprocating compressor CFD](https://github.com/astralisxx/reciprocating-compressor-cfd) work:
+This page is one piece of the [Reciprocating compressor CFD](https://github.com/absimsekk/reciprocating-compressor-cfd) work:
 
 - The valve model characterised here drives the suction and discharge valves of the transient 3-D
   compressor CFD, coupled through user-defined functions.
 - The same model drives the valves of the 0-D compressor models and all four valves of the
-  [LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster) simulator.
+  [LOGOS-YB690 Booster](https://github.com/absimsekk/logos-yb690-booster) simulator.
 - The valves set when gas enters and leaves the cylinder, so their description directly controls the
   delivered flow the compressor models predict. The wall heat loss, the other main input, is covered
-  in [Compressor heat transfer](https://github.com/astralisxx/compressor-heat-transfer).
+  in [Compressor heat transfer](https://github.com/absimsekk/compressor-heat-transfer).
 
 ## What I did
 
@@ -120,9 +120,9 @@ inertance length and tau_p the time scale of the pressure change.
 ## Related work
 
 Part of my MSc thesis (METU, 2026; Chapter 6) and of a journal manuscript in preparation. Sibling pages:
-[Reciprocating compressor CFD](https://github.com/astralisxx/reciprocating-compressor-cfd) ·
-[Compressor heat transfer](https://github.com/astralisxx/compressor-heat-transfer) ·
-[LOGOS-YB690 Booster](https://github.com/astralisxx/logos-yb690-booster).
+[Reciprocating compressor CFD](https://github.com/absimsekk/reciprocating-compressor-cfd) ·
+[Compressor heat transfer](https://github.com/absimsekk/compressor-heat-transfer) ·
+[LOGOS-YB690 Booster](https://github.com/absimsekk/logos-yb690-booster).
 
 <details>
 <summary>Publications</summary>
